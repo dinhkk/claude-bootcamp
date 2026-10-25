@@ -1,0 +1,42 @@
+{
+  "name": "nghi-phep",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hệ thống duyệt đơn nghỉ phép (repo mẫu cho khoá Claude Code)",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "seed": "node scripts/seed.mjs",
+    "dev:server": "node --watch server/index.js",
+    "dev:client": "vite",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "lint": "eslint .",
+    "mutation": "stryker run",
+    "kiem-tra": "node scripts/kiem-tra.mjs",
+    "cai-dat-trinh-duyet": "playwright install chromium",
+    "postinstall": "npm run cai-dat-trinh-duyet"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.64.1",
+    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/vitest-runner": "^10.1.1",
+    "@vitejs/plugin-react": "^6.1.2",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.13.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "supertest": "^7.3.1",
+    "vite": "^8.3.5",
+    "vitest": "^5.0.5"
+  }
+}

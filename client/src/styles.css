@@ -1,0 +1,245 @@
+/* Giao diện tông trung tính. Chỉ dùng selector theo thẻ và lớp .error, để không phải sửa App.jsx. */
+
+:root {
+  --nen: #f5f6f8;
+  --the: #ffffff;
+  --chu: #1f2328;
+  --chu-phu: #59636e;
+  --vien: #d9dde3;
+  --vien-nhat: #eceef1;
+  --nhan: #24292f;
+  --nhan-dam: #3b424a;
+  --duyet: #1f7a3d;
+  --tu-choi: #b42318;
+  --loi-nen: #fdf0ef;
+  --loi-vien: #f3c7c3;
+  --bo-goc: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--nen);
+  color: var(--chu);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+}
+
+h1 {
+  margin: 0 0 20px;
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+/* Thanh trên: tên ứng dụng, người dùng, số ngày phép còn lại */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--vien);
+}
+
+header h1 {
+  margin: 0;
+}
+
+header > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--chu-phu);
+}
+
+header strong {
+  display: inline-block;
+  min-width: 28px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--vien-nhat);
+  color: var(--chu);
+  text-align: center;
+}
+
+/* Form đăng nhập và form gửi đơn: dạng thẻ */
+form {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 16px;
+  background: var(--the);
+  border: 1px solid var(--vien);
+  border-radius: var(--bo-goc);
+}
+
+/* Form đăng nhập: thẻ gọn, không kéo hết chiều ngang */
+h1 + form {
+  width: fit-content;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--chu-phu);
+}
+
+/* Ô lọc trạng thái nằm ngoài form */
+main > label {
+  width: fit-content;
+  margin-bottom: 12px;
+}
+
+input,
+select {
+  height: 36px;
+  min-width: 160px;
+  padding: 0 10px;
+  border: 1px solid var(--vien);
+  border-radius: 6px;
+  background: var(--the);
+  color: var(--chu);
+  font: inherit;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid var(--chu-phu);
+  outline-offset: 1px;
+}
+
+button {
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--nhan);
+  border-radius: 6px;
+  background: var(--nhan);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--nhan-dam);
+}
+
+/* Nút Đăng xuất: nút viền */
+header button {
+  background: var(--the);
+  border-color: var(--vien);
+  color: var(--chu);
+}
+
+header button:hover {
+  background: var(--vien-nhat);
+}
+
+/* Bảng đơn nghỉ phép */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--the);
+  border: 1px solid var(--vien);
+  border-radius: var(--bo-goc);
+  overflow: hidden;
+}
+
+th,
+td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--vien-nhat);
+  white-space: nowrap;
+}
+
+th {
+  background: #f8f9fa;
+  color: var(--chu-phu);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover td {
+  background: #fafbfc;
+}
+
+/* Cột Lý do có thể dài */
+td:nth-child(6) {
+  white-space: normal;
+  min-width: 160px;
+}
+
+/* Nút Duyệt và Từ chối trong bảng */
+td button {
+  height: 30px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+td button:first-of-type {
+  background: var(--duyet);
+  border-color: var(--duyet);
+}
+
+td button:last-of-type {
+  background: var(--the);
+  border-color: var(--tu-choi);
+  color: var(--tu-choi);
+}
+
+td button:first-of-type:hover {
+  background: #186332;
+}
+
+td button:last-of-type:hover {
+  background: var(--loi-nen);
+}
+
+.error {
+  color: var(--tu-choi);
+}
+
+p.error {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  background: var(--loi-nen);
+  border: 1px solid var(--loi-vien);
+  border-radius: 6px;
+}
+
+/* Màn hình hẹp: bảng cuộn ngang trong khung của nó */
+@media (max-width: 760px) {
+  main {
+    padding: 20px 16px 32px;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+}
