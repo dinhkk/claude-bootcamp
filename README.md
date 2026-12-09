@@ -29,6 +29,12 @@ Nếu Claude Code không hỏi, cài bằng tay trong Claude Code, chạy từ t
 
 Hook `chay-quality-gate` chạy Quality Gate (`npm run lint`, `npm test`, `npm run test:e2e`) khi Claude Code sắp báo xong và repo có thay đổi chưa commit. Quality Gate không đạt thì Claude Code sửa tiếp, tối đa 3 lần mỗi phiên. Muốn tắt: đặt `"vnext-khoa@vnext-noi-bo": false` trong `.claude/settings.local.json`.
 
+Lưu ý sau khi clone:
+
+- `npm install` có thể đổi `package-lock.json`. Khi đó repo có thay đổi chưa commit, nên Hook chạy Quality Gate ở mọi lần Claude Code dừng, kể cả khi Anh/Chị chỉ hỏi đáp. Muốn tránh: chạy `git checkout package-lock.json` sau khi cài.
+- Với `claude -p`, câu trả lời cuối có thể là phần Claude Code trả lời Hook, không phải kết quả việc Anh/Chị giao. Muốn xem đủ các lượt: thêm `--output-format stream-json --verbose`.
+- Quality Gate chạy E2E ở cổng 3101 và 5174. Cổng đang bận thì E2E hỏng; tắt tiến trình giữ cổng rồi chạy lại.
+
 ## Cài đặt
 
 Cần Node.js từ 22.13 (khuyên dùng Node.js 24 LTS).
