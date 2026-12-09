@@ -4,6 +4,15 @@ Hệ thống duyệt đơn nghỉ phép nội bộ. Nhân viên tạo đơn, qu�
 
 Nhánh `dap-an-final` là kết quả cuối của cả 4 buổi khoá "Ứng dụng Claude Code trong quy trình dự án phần mềm": code, hồ sơ bàn giao, Skill, Subagent, Plugin có Hook, Quality Gate. Dữ liệu là giả lập (công ty ABC); file `.env` không có trong repo.
 
+Repo có 2 nhánh:
+
+| Nhánh | Nội dung | Lấy về |
+|---|---|---|
+| `hoc-vien-base` | Bản học viên nhận đầu Buổi 1: app nghỉ phép, test, chưa có code các lab | `git clone -b hoc-vien-base https://gitlab.com/dinhkk/claude-bootcamp.git` |
+| `dap-an-final` | Kết quả cuối khoá, có đáp án mọi lab | `git clone -b dap-an-final https://gitlab.com/dinhkk/claude-bootcamp.git` |
+
+Hai nhánh dựng riêng, không chung lịch sử Git. Clone mỗi nhánh vào một thư mục riêng.
+
 ## Có gì trong repo
 
 | Thư mục, file | Nội dung |
