@@ -13,7 +13,7 @@ Làm đúng 2 lượt. Không hỏi từng câu một. Gọi người dùng là 
 ## Lượt 1: rà và hỏi (một câu trả lời)
 
 1. Chạy `node scripts/ghi-duyet.mjs xem $ARGUMENTS`. Nếu thư mục đang đứng không phải gốc repo, dùng đường dẫn đầy đủ tới script.
-2. Nếu script in `DỪNG` hoặc `KẾT QUẢ`: báo lại đúng nội dung đó cho người dùng rồi dừng.
+2. Nếu script in `DỪNG` hoặc `KẾT QUẢ`: báo lại đúng nội dung đó cho người dùng rồi dừng. Nếu script in dòng `HẾT HIỆU LỰC`: báo dòng đó ở đầu câu trả lời.
 3. Nếu script in `CỔNG ĐANG CHỜ`: đọc file của cổng đó (với `spec.md`, chỉ rà phần ghi ở `phan`) và file đã duyệt của các bước trước. Nếu `lan_truoc` có nội dung, kiểm lý do trả về lần trước đã được sửa chưa.
 4. Trả lời người dùng theo đúng khung này:
 

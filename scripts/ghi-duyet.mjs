@@ -142,7 +142,9 @@ function trangThaiCuaMa(ma, lichSu) {
     const dau = dauNoiDung(thuMuc, cong);
     const cuoi = dongCuoi(lichSu, ma, cong);
     let trangThai = 'Chờ duyệt';
-    if (khoi.trangThai === 'Đã duyệt') {
+    if (cuoi?.quyetDinh === 'Hết hiệu lực' && khoi.trangThai !== 'Đã duyệt') {
+      trangThai = 'Chờ duyệt'; // đã hạ về Nháp, chờ duyệt lại
+    } else if (khoi.trangThai === 'Đã duyệt') {
       if (!cuoi) trangThai = 'Đã duyệt (mẫu)';
       else if (cuoi.dau !== dau) trangThai = 'Hết hiệu lực';
       else if (cuoi.quyetDinh === 'Mẫu') trangThai = 'Đã duyệt (mẫu)';
@@ -231,9 +233,26 @@ function chonMa(thamSo) {
   return '';
 }
 
+// Cổng đã duyệt mà nội dung đổi: hạ khối trạng thái về Nháp và ghi sự kiện vào sổ,
+// để bước sau không đọc nhầm một file còn ghi "Đã duyệt".
+function haCongHetHieuLuc(ma, ten) {
+  const lichSu = docLichSu();
+  const het = trangThaiCuaMa(ma, lichSu).filter((muc) => muc.trangThai === 'Hết hiệu lực');
+  if (het.length === 0) return;
+  const { ngay, gio } = bayGio();
+  for (const muc of het) {
+    lichSu.push({ gio: `${ngay} ${gio}`, ma, nguoi: `${ten} (${muc.cong.vai})`, buoc: muc.cong.buoc, fileP: khoa(muc.cong), ketLuan: '', quyetDinh: 'Hết hiệu lực', lyDo: 'Nội dung đổi sau lần duyệt trước', dau: muc.dau });
+  }
+  ghiSo(lichSu);
+  for (const muc of het) suaKhoi(join(THU_MUC_VIEC, ma, muc.cong.file), muc.cong, 'Nháp', '(chưa có)', '(chưa có)');
+  ghiSo(docLichSu());
+  console.log(`HẾT HIỆU LỰC (nội dung đổi sau khi duyệt, đã đưa về Nháp): ${het.map((muc) => khoa(muc.cong)).join(', ')}
+`);
+}
+
 function xem(thamSo) {
   const ma = chonMa(thamSo);
-  tenNguoiDuyet();
+  haCongHetHieuLuc(ma, tenNguoiDuyet());
   const lichSu = docLichSu();
   const cacMuc = trangThaiCuaMa(ma, lichSu);
   console.log(`Mã: ${ma}`);
