@@ -145,7 +145,8 @@ function trangThaiCuaMa(ma, lichSu) {
     if (cuoi?.quyetDinh === 'Hết hiệu lực' && khoi.trangThai !== 'Đã duyệt') {
       trangThai = 'Chờ duyệt'; // đã hạ về Nháp, chờ duyệt lại
     } else if (khoi.trangThai === 'Đã duyệt') {
-      if (!cuoi) trangThai = 'Đã duyệt (mẫu)';
+      // File ghi người duyệt khác với sổ: file do khoá phát đè lên (zip phủ, zip cứu), coi là hồ sơ mẫu.
+      if (!cuoi || (cuoi.dau !== dau && cuoi.nguoi !== khoi.nguoiDuyet)) trangThai = 'Đã duyệt (mẫu)';
       else if (cuoi.dau !== dau) trangThai = 'Hết hiệu lực';
       else if (cuoi.quyetDinh === 'Mẫu') trangThai = 'Đã duyệt (mẫu)';
       else trangThai = cuoi.quyetDinh === 'Duyệt' ? 'Đã duyệt' : 'Hết hiệu lực';
@@ -155,7 +156,7 @@ function trangThaiCuaMa(ma, lichSu) {
       trangThai = 'Cần sửa';
     }
     const laMau = trangThai === 'Đã duyệt (mẫu)';
-    return { cong, trangThai, nguoi: laMau ? khoi.nguoiDuyet : cuoi?.nguoi ?? '', gio: laMau ? '' : cuoi?.gio ?? '', dau, chuaCoDong: !cuoi };
+    return { cong, trangThai, nguoi: laMau ? khoi.nguoiDuyet : cuoi?.nguoi ?? '', gio: laMau ? '' : cuoi?.gio ?? '', dau, chuaCoDong: laMau && cuoi?.dau !== dau };
   });
 }
 
