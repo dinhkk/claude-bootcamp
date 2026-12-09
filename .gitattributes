@@ -1,0 +1,6 @@
+# File văn bản dùng LF trên mọi hệ điều hành, kể cả Windows.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.zip binary

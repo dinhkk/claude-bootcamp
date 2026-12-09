@@ -1,0 +1,62 @@
+# Nghỉ phép: repo mẫu của khoá Claude Code (nhánh `dap-an-final`)
+
+Hệ thống duyệt đơn nghỉ phép nội bộ. Nhân viên tạo đơn, quản lý duyệt hoặc từ chối.
+
+Nhánh `dap-an-final` là kết quả cuối của cả 4 buổi khoá "Ứng dụng Claude Code trong quy trình dự án phần mềm": code, hồ sơ bàn giao, Skill, Subagent, Plugin có Hook, Quality Gate. Dữ liệu là giả lập (công ty ABC); file `.env` không có trong repo.
+
+## Có gì trong repo
+
+| Thư mục, file | Nội dung |
+|---|---|
+| `docs/` | Tài liệu sống (`specs/`, `architecture/`) và hồ sơ thay đổi (`changes/`, `changes/archive/`). Bắt đầu đọc ở [docs/README.md](docs/README.md) |
+| `CLAUDE.md`, `server/CLAUDE.md`, `client/CLAUDE.md` | Hướng dẫn cho Claude Code: chung cho repo, và riêng cho từng phần |
+| `.claude/skills/` | 4 Skill: rà tài liệu khách hàng, phân tích ảnh hưởng, viết spec phần A, thiết kế test |
+| `.claude/agents/` | 2 Subagent: `codebase-researcher`, `test-engineer` |
+| `plugin-khoa/` | Plugin `vnext-khoa`: Subagent `code-reviewer`, Skill `ho-so-review`, `ky-luat-test`, 3 Hook (chặn lệnh nguy hiểm, chặn sửa test, chạy Quality Gate khi Claude Code dừng) |
+| `REVIEW.md` | Tiêu chí review của code owner |
+| `reports/mutation/` | Báo cáo mutation testing (Stryker) trước và sau khi bổ sung test |
+
+## Plugin và Hook
+
+`.claude/settings.json` khai báo marketplace `vnext-noi-bo` (chính thư mục gốc repo) và bật Plugin `vnext-khoa`. Lần đầu mở repo bằng Claude Code, Claude Code hỏi Anh/Chị có tin thư mục này và có cài Plugin không.
+
+Nếu Claude Code không hỏi, cài bằng tay trong Claude Code, chạy từ thư mục gốc repo:
+
+```
+/plugin marketplace add ./
+/plugin install vnext-khoa@vnext-noi-bo
+```
+
+Hook `chay-quality-gate` chạy Quality Gate (`npm run lint`, `npm test`, `npm run test:e2e`) khi Claude Code sắp báo xong và repo có thay đổi chưa commit. Quality Gate không đạt thì Claude Code sửa tiếp, tối đa 3 lần mỗi phiên. Muốn tắt: đặt `"vnext-khoa@vnext-noi-bo": false` trong `.claude/settings.local.json`.
+
+## Cài đặt
+
+Cần Node.js từ 22.13 (khuyên dùng Node.js 24 LTS).
+
+```
+npm install
+```
+
+Lệnh này cài thư viện, rồi tự tải trình duyệt Chromium cho test E2E (script `postinstall`). Lần đầu cần kết nối mạng để tải Chromium.
+
+Kiểm tra môi trường: `npm run kiem-tra`.
+
+Nếu bước tải Chromium báo lỗi, chạy lại riêng bước này: `npm run cai-dat-trinh-duyet`.
+
+## Chạy
+
+```
+npm run seed
+npm run dev:server
+npm run dev:client
+```
+
+Mở http://localhost:5173. Chọn một người dùng để đăng nhập.
+
+## Test
+
+```
+npm test
+npm run test:e2e
+npm run lint
+```
