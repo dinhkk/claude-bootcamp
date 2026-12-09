@@ -57,10 +57,14 @@ function khoa(cong) {
 }
 
 // Vùng dòng [dau, cuoi) của một cổng trong file. spec.md chia 2 vùng ở tiêu đề "## Phần B".
+// Khi Tech Lead chưa viết phần B, file chưa có tiêu đề đó: cả file là phần A.
 function vungCuaCong(cong, dong) {
   if (!cong.phan) return [0, dong.length];
   const viTriB = dong.findIndex((d) => TIEU_DE_PHAN_B.test(d));
-  if (viTriB < 0) dung(`${cong.file} chưa có tiêu đề "## Phần B". Thêm tiêu đề này để tách phần A và phần B.`);
+  if (viTriB < 0) {
+    if (cong.phan === 'A') return [0, dong.length];
+    dung(`${cong.file} chưa có tiêu đề "## Phần B". Tech Lead viết phần B dưới tiêu đề này rồi chạy lại.`);
+  }
   return cong.phan === 'A' ? [0, viTriB] : [viTriB, dong.length];
 }
 
@@ -138,6 +142,10 @@ function trangThaiCuaMa(ma, lichSu) {
   const thuMuc = join(THU_MUC_VIEC, ma);
   return cacCongCuaMa(ma).map((cong) => {
     if (!existsSync(join(thuMuc, cong.file))) return { cong, trangThai: 'Chưa có file', nguoi: '', gio: '', dau: '' };
+    // spec.md chưa có tiêu đề phần B: Tech Lead chưa viết phần B, coi như chưa có file của cổng này.
+    if (cong.phan === 'B' && !docDong(join(thuMuc, cong.file)).some((d) => TIEU_DE_PHAN_B.test(d))) {
+      return { cong, trangThai: 'Chưa có file', nguoi: '', gio: '', dau: '' };
+    }
     const khoi = timKhoi(cong, docDong(join(thuMuc, cong.file)));
     const dau = dauNoiDung(thuMuc, cong);
     const cuoi = dongCuoi(lichSu, ma, cong);
@@ -215,7 +223,7 @@ function suaKhoi(duongDan, cong, trangThai, nguoiDuyet, ngay) {
   if (khoi.batDau >= 0) {
     dong.splice(khoi.batDau, khoi.ketThuc - khoi.batDau, ...moi);
   } else if (cong.phan === 'B') {
-    dong.splice(khoi.dau + 1, 0, '', ...moi); // ngay dưới tiêu đề "## Phần B"
+    dong.splice(khoi.dau + 1, 0, ...moi); // ngay dưới tiêu đề "## Phần B"; không chèn dòng trống, để dấu nội dung không đổi
   } else {
     dong.splice(0, 0, ...moi, '');
   }
