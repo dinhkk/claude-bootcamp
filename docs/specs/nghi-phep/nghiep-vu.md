@@ -16,7 +16,7 @@ Tài liệu sống. File này mô tả hệ thống **hiện nay**, gộp từ c
 
 ## 2. Quy tắc nghiệp vụ
 
-Mã BR giữ nguyên mã trong `archive/CR-02/spec.md`, để truy được lý do gốc.
+Mã BR giữ nguyên mã trong `docs/changes/archive/CR-02/spec.md`, để truy được lý do gốc.
 
 | Mã | Quy tắc |
 |---|---|
@@ -41,16 +41,16 @@ Mỗi AC có test mang cùng mã trong tên test. Tìm test của một AC: `gre
 
 | Nhóm | AC | Test |
 |---|---|---|
-| Tính ngày, ngày lễ (BR-01, BR-02, BR-12) | AC-01 đến AC-05 trong `archive/CR-02/spec.md` mục 4 | `tests/api/leave-requests-cr02-ac.test.js`, `tests/unit/leave-days.test.js` |
+| Tính ngày, ngày lễ (BR-01, BR-02, BR-12) | AC-01 đến AC-05 trong `docs/changes/archive/CR-02/spec.md` mục 4 | `tests/api/leave-requests-cr02-ac.test.js`, `tests/unit/leave-days.test.js` |
 | Giới hạn 5 ngày (BR-04) | AC-06, AC-07 | `tests/api/leave-requests-cr02-ac.test.js` |
 | Hạn nộp, giờ Việt Nam (BR-05, BR-06) | AC-08 đến AC-10, AC-14 | `tests/api/leave-requests-cr02-ac.test.js` |
 | Quản lý tự nộp (BR-07) | AC-11 đến AC-13 | `tests/api/leave-requests-cr02-ac.test.js` |
 | Trùng ngày, số ngày phép, thứ tự lỗi (BR-08 đến BR-11) | AC-15 đến AC-20 | `tests/api/leave-requests-cr02-ac.test.js` |
-| Lọc trạng thái (F-04) | Tiêu chí trong `archive/T-01/` | `tests/api/leave-requests-status.test.js` |
-| Người duyệt, ngày duyệt (F-05) | 5 tiêu chí trong `archive/T-02/mo-ta-viec.md` | `tests/api/leave-requests-approver.test.js`, `tests/e2e/approver-columns.spec.js` |
-| Xem chi tiết, kiểm quyền (F-06, BR-14) | Yêu cầu trong `archive/T-04/mo-ta-viec.md` | `tests/api/leave-request-detail.test.js` |
+| Lọc trạng thái (F-04) | Tiêu chí trong `docs/changes/archive/T-01/` | `tests/api/leave-requests-status.test.js` |
+| Người duyệt, ngày duyệt (F-05) | 5 tiêu chí trong `docs/changes/archive/T-02/mo-ta-viec.md` | `tests/api/leave-requests-approver.test.js`, `tests/e2e/approver-columns.spec.js` |
+| Xem chi tiết, kiểm quyền (F-06, BR-14) | Yêu cầu trong `docs/changes/archive/T-04/mo-ta-viec.md` | `tests/api/leave-request-detail.test.js` |
 
-Chi tiết Given/When/Then của AC-01 đến AC-20 nằm ở `archive/CR-02/spec.md` mục 4. Khi một yêu cầu mới đổi quy tắc ở đây, sửa bảng này cùng lúc với test.
+Chi tiết Given/When/Then của AC-01 đến AC-20 nằm ở `docs/changes/archive/CR-02/spec.md` mục 4. Khi một yêu cầu mới đổi quy tắc ở đây, sửa bảng này cùng lúc với test.
 
 ## 4. Ngoài phạm vi hiện nay
 

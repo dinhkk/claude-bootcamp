@@ -14,7 +14,7 @@ Nhánh `dap-an-final` là kết quả cuối của cả 4 buổi khoá "Ứng d�
 | `.claude/agents/` | 2 Subagent: `codebase-researcher`, `test-engineer` |
 | `plugin-khoa/` | Plugin `vnext-khoa`: Subagent `code-reviewer`, Skill `ho-so-review`, `ky-luat-test`, 3 Hook (chặn lệnh nguy hiểm, chặn sửa test, chạy Quality Gate khi Claude Code dừng) |
 | `REVIEW.md` | Tiêu chí review của code owner |
-| `reports/mutation/` | Báo cáo mutation testing (Stryker) trước và sau khi bổ sung test |
+| `npm run mutation` | Chạy mutation testing (Stryker) cho `server/leave-rules.js`; báo cáo sinh ra ở `reports/mutation/`, Git bỏ qua thư mục này |
 
 ## Plugin và Hook
 
