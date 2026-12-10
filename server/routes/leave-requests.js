@@ -40,6 +40,26 @@ const selectWithUserName =
   'SELECT lr.*, u.name AS user_name, d.name AS decided_by_name FROM leave_requests lr ' +
   'JOIN users u ON u.id = lr.user_id LEFT JOIN users d ON d.id = lr.decided_by';
 
+// Quyền truy cập một đơn: quản lý, hoặc chính người nộp đơn.
+function canAccessRequest(user, request) {
+  return user.role === 'manager' || request.user_id === user.id;
+}
+
+// Tìm đơn theo mã rồi kiểm quyền. Trả đơn khi hợp lệ.
+// Khi không hợp lệ: gửi lỗi 404 hoặc 403 qua res rồi trả null.
+function loadAuthorizedRequest(db, req, res) {
+  const request = db.prepare('SELECT * FROM leave_requests WHERE id = ?').get(req.params.id);
+  if (!request) {
+    res.status(404).json({ error: 'Không tìm thấy đơn.' });
+    return null;
+  }
+  if (!canAccessRequest(req.user, request)) {
+    res.status(403).json({ error: 'Bạn không có quyền với đơn này.' });
+    return null;
+  }
+  return request;
+}
+
 export function createLeaveRequestsRouter(db, { now = () => new Date() } = {}) {
   const router = Router();
 
@@ -134,15 +154,18 @@ export function createLeaveRequestsRouter(db, { now = () => new Date() } = {}) {
     res.status(201).json(toResponse(created));
   });
 
-  router.post('/:id/approve', (req, res) => {
-    // Chỉ quản lý được duyệt đơn.
-    if (req.user.role !== 'manager') {
-      return res.status(403).json({ error: 'Chỉ quản lý được duyệt đơn.' });
-    }
-
-    const request = db.prepare('SELECT * FROM leave_requests WHERE id = ?').get(req.params.id);
+  router.get('/:id', (req, res) => {
+    const request = loadAuthorizedRequest(db, req, res);
     if (!request) {
-      return res.status(404).json({ error: 'Không tìm thấy đơn.' });
+      return;
+    }
+    res.json(toResponse(db.prepare(selectWithUserName + ' WHERE lr.id = ?').get(request.id)));
+  });
+
+  router.post('/:id/approve', (req, res) => {
+    const request = loadAuthorizedRequest(db, req, res);
+    if (!request) {
+      return;
     }
     if (request.status !== 'pending') {
       return res.status(409).json({ error: 'Đơn này đã được xử lý.' });
@@ -172,13 +195,9 @@ export function createLeaveRequestsRouter(db, { now = () => new Date() } = {}) {
   });
 
   router.post('/:id/reject', (req, res) => {
-    if (req.user.role !== 'manager') {
-      return res.status(403).json({ error: 'Chỉ quản lý được từ chối đơn.' });
-    }
-
-    const request = db.prepare('SELECT * FROM leave_requests WHERE id = ?').get(req.params.id);
+    const request = loadAuthorizedRequest(db, req, res);
     if (!request) {
-      return res.status(404).json({ error: 'Không tìm thấy đơn.' });
+      return;
     }
     if (request.status !== 'pending') {
       return res.status(409).json({ error: 'Đơn này đã được xử lý.' });

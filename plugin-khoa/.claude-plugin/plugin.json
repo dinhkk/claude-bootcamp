@@ -1,0 +1,10 @@
+{
+  "name": "vnext-khoa",
+  "displayName": "VNEXT Khoá Claude Code",
+  "version": "1.0.0",
+  "description": "Plugin kiểm soát đầu ra của khoá Claude Code: Subagent code-reviewer theo REVIEW.md, Skill hồ sơ review, Hook chặn lệnh nguy hiểm, Quality Gate một lệnh.",
+  "author": {
+    "name": "VNEXT HOLDINGS"
+  },
+  "keywords": ["review", "quality-gate", "hook", "khoa-hoc"]
+}
