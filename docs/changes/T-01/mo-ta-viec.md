@@ -1,8 +1,6 @@
 # T-01: Lọc đơn theo trạng thái
 
-**Hiện tại.** Quản lý đăng nhập thì thấy một bảng gồm mọi đơn nghỉ phép của cả nhóm. Bảng trộn đơn chờ duyệt, đã duyệt và bị từ chối. Muốn tìm đơn cần duyệt, quản lý phải dò từng dòng.
-
-**Sau khi xong.** Phía trên bảng đơn có ô chọn "Trạng thái". Quản lý chọn "Chờ duyệt" thì bảng chỉ còn đơn chờ duyệt.
+Quản lý có nhiều đơn nghỉ phép trong danh sách. Quản lý muốn lọc theo trạng thái để tìm nhanh các đơn đang chờ duyệt.
 
 Việc cần làm: thêm bộ lọc trạng thái cho danh sách đơn.
 

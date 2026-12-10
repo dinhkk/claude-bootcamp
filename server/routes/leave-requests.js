@@ -27,25 +27,42 @@ function toResponse(row) {
     status: row.status,
     createdAt: row.created_at,
     decidedBy: row.decided_by,
+    decidedByName: row.decided_by_name,
     decidedAt: row.decided_at,
   };
 }
 
+const VALID_STATUSES = ['pending', 'approved', 'rejected'];
+
+// LEFT JOIN cho người duyệt: đơn chờ duyệt có decided_by là NULL nên decided_by_name là NULL.
 const selectWithUserName =
-  'SELECT lr.*, u.name AS user_name FROM leave_requests lr JOIN users u ON u.id = lr.user_id';
+  'SELECT lr.*, u.name AS user_name, d.name AS decided_by_name FROM leave_requests lr ' +
+  'JOIN users u ON u.id = lr.user_id LEFT JOIN users d ON d.id = lr.decided_by';
 
 export function createLeaveRequestsRouter(db) {
   const router = Router();
 
   router.get('/', (req, res) => {
-    let rows;
-    if (req.user.role === 'manager') {
-      rows = db.prepare(selectWithUserName + ' ORDER BY lr.id DESC').all();
-    } else {
-      rows = db
-        .prepare(selectWithUserName + ' WHERE lr.user_id = ? ORDER BY lr.id DESC')
-        .all(req.user.id);
+    const { status } = req.query;
+    if (status !== undefined && !VALID_STATUSES.includes(status)) {
+      return res
+        .status(400)
+        .json({ error: 'Trạng thái không hợp lệ. Dùng pending, approved hoặc rejected.' });
     }
+
+    const conditions = [];
+    const params = [];
+    if (req.user.role !== 'manager') {
+      conditions.push('lr.user_id = ?');
+      params.push(req.user.id);
+    }
+    if (status !== undefined) {
+      conditions.push('lr.status = ?');
+      params.push(status);
+    }
+    const where = conditions.length > 0 ? ' WHERE ' + conditions.join(' AND ') : '';
+
+    const rows = db.prepare(selectWithUserName + where + ' ORDER BY lr.id DESC').all(...params);
     res.json(rows.map(toResponse));
   });
 
