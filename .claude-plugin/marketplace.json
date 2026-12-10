@@ -1,0 +1,14 @@
+{
+  "name": "vnext-noi-bo",
+  "description": "Marketplace nội bộ của khoá Claude Code tại VNEXT HOLDINGS.",
+  "owner": {
+    "name": "VNEXT HOLDINGS"
+  },
+  "plugins": [
+    {
+      "name": "vnext-khoa",
+      "source": "./plugin-khoa",
+      "description": "Plugin kiểm soát đầu ra của khoá Claude Code: Subagent code-reviewer, Skill hồ sơ review, Hook chặn lệnh, Quality Gate."
+    }
+  ]
+}

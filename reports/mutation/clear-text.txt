@@ -1,0 +1,175 @@
+
+
+[NoCoverage] BlockStatement
+server/leave-rules.js:57:29
+-     if (isNoticeExempt(role)) {
+-       return startDate < today ? 'start-before-today' : null;
+-     }
++     if (isNoticeExempt(role)) {}
+
+[NoCoverage] ConditionalExpression
+server/leave-rules.js:58:12
+-       return startDate < today ? 'start-before-today' : null;
++       return true ? 'start-before-today' : null;
+
+[NoCoverage] ConditionalExpression
+server/leave-rules.js:58:12
+-       return startDate < today ? 'start-before-today' : null;
++       return false ? 'start-before-today' : null;
+
+[NoCoverage] EqualityOperator
+server/leave-rules.js:58:12
+-       return startDate < today ? 'start-before-today' : null;
++       return startDate <= today ? 'start-before-today' : null;
+
+[NoCoverage] EqualityOperator
+server/leave-rules.js:58:12
+-       return startDate < today ? 'start-before-today' : null;
++       return startDate >= today ? 'start-before-today' : null;
+
+[NoCoverage] StringLiteral
+server/leave-rules.js:58:32
+-       return startDate < today ? 'start-before-today' : null;
++       return startDate < today ? "" : null;
+
+[NoCoverage] StringLiteral
+server/leave-rules.js:61:49
+-     return noticeDays < MIN_NOTICE_WORKING_DAYS ? 'too-late' : null;
++     return noticeDays < MIN_NOTICE_WORKING_DAYS ? "" : null;
+
+[Survived] StringLiteral
+server/leave-rules.js:16:46
+-     const weekday = new Date(Date.parse(date + 'T00:00:00Z')).getUTCDay();
++     const weekday = new Date(Date.parse(date + "")).getUTCDay();
+
+[Survived] StringLiteral
+server/leave-rules.js:22:40
+-     const start = Date.parse(startDate + 'T00:00:00Z');
++     const start = Date.parse(startDate + "");
+
+[Survived] StringLiteral
+server/leave-rules.js:23:36
+-     const end = Date.parse(endDate + 'T00:00:00Z');
++     const end = Date.parse(endDate + "");
+
+[Survived] EqualityOperator
+server/leave-rules.js:35:10
+-     return days > MAX_LEAVE_DAYS;
++     return days >= MAX_LEAVE_DAYS;
+
+[Survived] ArithmeticOperator
+server/leave-rules.js:40:19
+-     return new Date(Date.parse(date + 'T00:00:00Z') + count * DAY_MS).toISOString().slice(0, 10);
++     return new Date(Date.parse(date + 'T00:00:00Z') - count * DAY_MS).toISOString().slice(0, 10);
+
+[Survived] StringLiteral
+server/leave-rules.js:40:37
+-     return new Date(Date.parse(date + 'T00:00:00Z') + count * DAY_MS).toISOString().slice(0, 10);
++     return new Date(Date.parse(date + "") + count * DAY_MS).toISOString().slice(0, 10);
+
+[Survived] ArithmeticOperator
+server/leave-rules.js:40:53
+-     return new Date(Date.parse(date + 'T00:00:00Z') + count * DAY_MS).toISOString().slice(0, 10);
++     return new Date(Date.parse(date + 'T00:00:00Z') + count / DAY_MS).toISOString().slice(0, 10);
+
+[Survived] BlockStatement
+server/leave-rules.js:44:74
+-   export function countWorkingDaysBetween(submitDate, startDate, holidays) {
+-     return countLeaveDays(addDays(submitDate, 1), addDays(startDate, -1), holidays);
+-   }
++   export function countWorkingDaysBetween(submitDate, startDate, holidays) {}
+
+[Survived] UnaryOperator
+server/leave-rules.js:45:68
+-     return countLeaveDays(addDays(submitDate, 1), addDays(startDate, -1), holidays);
++     return countLeaveDays(addDays(submitDate, 1), addDays(startDate, +1), holidays);
+
+[Survived] BlockStatement
+server/leave-rules.js:49:38
+-   export function isNoticeExempt(role) {
+-     return role === 'manager';
+-   }
++   export function isNoticeExempt(role) {}
+
+[Survived] ConditionalExpression
+server/leave-rules.js:50:10
+-     return role === 'manager';
++     return true;
+
+[Survived] ConditionalExpression
+server/leave-rules.js:50:10
+-     return role === 'manager';
++     return false;
+
+[Survived] EqualityOperator
+server/leave-rules.js:50:10
+-     return role === 'manager';
++     return role !== 'manager';
+
+[Survived] StringLiteral
+server/leave-rules.js:50:19
+-     return role === 'manager';
++     return role === "";
+
+[Survived] BlockStatement
+server/leave-rules.js:56:67
+-   export function checkNotice({ role, today, startDate, holidays }) {
+-     if (isNoticeExempt(role)) {
+-       return startDate < today ? 'start-before-today' : null;
+-     }
+-     const noticeDays = countWorkingDaysBetween(today, startDate, holidays);
+-     return noticeDays < MIN_NOTICE_WORKING_DAYS ? 'too-late' : null;
+-   }
++   export function checkNotice({ role, today, startDate, holidays }) {}
+
+[Survived] ConditionalExpression
+server/leave-rules.js:57:7
+-     if (isNoticeExempt(role)) {
++     if (true) {
+
+[Survived] ConditionalExpression
+server/leave-rules.js:57:7
+-     if (isNoticeExempt(role)) {
++     if (false) {
+
+[Survived] ConditionalExpression
+server/leave-rules.js:61:10
+-     return noticeDays < MIN_NOTICE_WORKING_DAYS ? 'too-late' : null;
++     return false ? 'too-late' : null;
+
+[Survived] EqualityOperator
+server/leave-rules.js:61:10
+-     return noticeDays < MIN_NOTICE_WORKING_DAYS ? 'too-late' : null;
++     return noticeDays <= MIN_NOTICE_WORKING_DAYS ? 'too-late' : null;
+
+[Survived] ArithmeticOperator
+server/leave-rules.js:66:19
+-     return new Date(now.getTime() + VIETNAM_OFFSET_MS).toISOString().slice(0, 10);
++     return new Date(now.getTime() - VIETNAM_OFFSET_MS).toISOString().slice(0, 10);
+
+[Survived] ArithmeticOperator
+server/leave-rules.js:12:27
+-   const VIETNAM_OFFSET_MS = 7 * 60 * 60 * 1000;
++   const VIETNAM_OFFSET_MS = 7 * 60 * 60 / 1000;
+Ran all tests for this mutant.
+
+[Survived] ArithmeticOperator
+server/leave-rules.js:12:27
+-   const VIETNAM_OFFSET_MS = 7 * 60 * 60 * 1000;
++   const VIETNAM_OFFSET_MS = 7 * 60 / 60 * 1000;
+Ran all tests for this mutant.
+
+[Survived] ArithmeticOperator
+server/leave-rules.js:12:27
+-   const VIETNAM_OFFSET_MS = 7 * 60 * 60 * 1000;
++   const VIETNAM_OFFSET_MS = 7 / 60 * 60 * 1000;
+Ran all tests for this mutant.
+
+Ran 3.81 tests per mutant on average.
+----------------|------------------|----------|-----------|------------|----------|----------|
+                | % Mutation score |          |           |            |          |          |
+File            |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+----------------|--------|---------|----------|-----------|------------|----------|----------|
+All files       |  51.61 |   58.18 |       31 |         1 |         23 |        7 |        0 |
+ leave-rules.js |  51.61 |   58.18 |       31 |         1 |         23 |        7 |        0 |
+----------------|--------|---------|----------|-----------|------------|----------|----------|

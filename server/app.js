@@ -1,7 +1,8 @@
 import express from 'express';
 import { createLeaveRequestsRouter } from './routes/leave-requests.js';
 
-export function createApp(db) {
+// now: hàm trả về đối tượng Date của lúc này. Test thay bằng giờ cố định.
+export function createApp(db, { now } = {}) {
   const app = express();
   app.use(express.json());
 
@@ -37,7 +38,7 @@ export function createApp(db) {
     res.json({ id, name, role, leaveBalance });
   });
 
-  app.use('/api/leave-requests', createLeaveRequestsRouter(db));
+  app.use('/api/leave-requests', createLeaveRequestsRouter(db, { now }));
 
   return app;
 }

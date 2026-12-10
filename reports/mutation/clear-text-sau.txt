@@ -1,0 +1,30 @@
+
+
+[Survived] StringLiteral
+server/leave-rules.js:16:46
+-     const weekday = new Date(Date.parse(date + 'T00:00:00Z')).getUTCDay();
++     const weekday = new Date(Date.parse(date + "")).getUTCDay();
+
+[Survived] StringLiteral
+server/leave-rules.js:22:40
+-     const start = Date.parse(startDate + 'T00:00:00Z');
++     const start = Date.parse(startDate + "");
+
+[Survived] StringLiteral
+server/leave-rules.js:23:36
+-     const end = Date.parse(endDate + 'T00:00:00Z');
++     const end = Date.parse(endDate + "");
+
+[Survived] StringLiteral
+server/leave-rules.js:40:37
+-     return new Date(Date.parse(date + 'T00:00:00Z') + count * DAY_MS).toISOString().slice(0, 10);
++     return new Date(Date.parse(date + "") + count * DAY_MS).toISOString().slice(0, 10);
+
+Ran 5.77 tests per mutant on average.
+----------------|------------------|----------|-----------|------------|----------|----------|
+                | % Mutation score |          |           |            |          |          |
+File            |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+----------------|--------|---------|----------|-----------|------------|----------|----------|
+All files       |  93.55 |   93.55 |       57 |         1 |          4 |        0 |        0 |
+ leave-rules.js |  93.55 |   93.55 |       57 |         1 |          4 |        0 |        0 |
+----------------|--------|---------|----------|-----------|------------|----------|----------|
