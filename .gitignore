@@ -11,3 +11,4 @@ test-results/
 playwright-report/
 reports/
 .stryker-tmp/
+.playwright-mcp/

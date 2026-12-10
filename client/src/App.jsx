@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const STATUS_LABELS = {
   pending: 'Chờ duyệt',
   approved: 'Đã duyệt',
   rejected: 'Từ chối',
 };
+
+const NOT_DECIDED_TEXT = 'Chưa có';
 
 async function callApi(path, userId, options = {}) {
   const response = await fetch(path, {
@@ -67,19 +69,35 @@ export default function App() {
   const [requests, setRequests] = useState([]);
   const [form, setForm] = useState({ startDate: '', endDate: '', reason: '' });
   const [error, setError] = useState('');
+  const [statusFilter, setStatusFilter] = useState('');
+  const latestReload = useRef(0);
 
-  async function reload(currentUser) {
+  async function reload(currentUser, status = statusFilter) {
+    const reloadId = ++latestReload.current;
+    const query = status ? `?${new URLSearchParams({ status })}` : '';
     const [me, list] = await Promise.all([
       callApi('/api/me', currentUser.id),
-      callApi('/api/leave-requests', currentUser.id),
+      callApi(`/api/leave-requests${query}`, currentUser.id),
     ]);
+    // Bỏ qua phản hồi cũ khi đã có lần tải mới hơn.
+    if (reloadId !== latestReload.current) {
+      return;
+    }
     setUser({ ...currentUser, leaveBalance: me.leaveBalance });
     setRequests(list);
   }
 
   function handleLogin(loggedInUser) {
     setError('');
-    reload(loggedInUser).catch((e) => setError(e.message));
+    setStatusFilter('');
+    reload(loggedInUser, '').catch((e) => setError(e.message));
+  }
+
+  function handleStatusChange(event) {
+    const status = event.target.value;
+    setStatusFilter(status);
+    setError('');
+    reload(user, status).catch((e) => setError(e.message));
   }
 
   async function handleCreate(event) {
@@ -155,6 +173,18 @@ export default function App() {
 
       {error && <p className="error" role="alert">{error}</p>}
 
+      <label>
+        Trạng thái
+        <select value={statusFilter} onChange={handleStatusChange}>
+          <option value="">Tất cả</option>
+          {Object.entries(STATUS_LABELS).map(([value, label]) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          ))}
+        </select>
+      </label>
+
       <table>
         <thead>
           <tr>
@@ -165,6 +195,8 @@ export default function App() {
             <th>Số ngày</th>
             <th>Lý do</th>
             <th>Trạng thái</th>
+            <th>Người duyệt</th>
+            <th>Ngày duyệt</th>
             <th>Thao tác</th>
           </tr>
         </thead>
@@ -178,6 +210,8 @@ export default function App() {
               <td>{item.days}</td>
               <td>{item.reason}</td>
               <td>{STATUS_LABELS[item.status]}</td>
+              <td>{item.decidedByName ?? NOT_DECIDED_TEXT}</td>
+              <td>{item.decidedAt ? item.decidedAt.slice(0, 10) : NOT_DECIDED_TEXT}</td>
               <td>
                 {user.role === 'manager' && item.status === 'pending' && (
                   <>

@@ -1,3 +1,4 @@
+DROP TABLE IF EXISTS holidays;
 DROP TABLE IF EXISTS leave_requests;
 DROP TABLE IF EXISTS users;
 
@@ -19,4 +20,10 @@ CREATE TABLE leave_requests (
   created_at TEXT NOT NULL,
   decided_by INTEGER REFERENCES users(id),
   decided_at TEXT
+);
+
+-- Ngày lễ của công ty: không phải ngày làm việc (CR-02). Ngày dạng YYYY-MM-DD.
+CREATE TABLE holidays (
+  date TEXT PRIMARY KEY,
+  name TEXT NOT NULL
 );
