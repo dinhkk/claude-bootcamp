@@ -1,0 +1,18 @@
+# Quy trình 8 bước có Claude Code (ví dụ cho dự án mẫu)
+
+Bảng này điền cho dự án mẫu trong `huong-dan/01-mau-bang-quy-trinh.md` (quản lý đơn hàng, khách Nhật). Mỗi bước trả lời 4 câu hỏi: Claude Code làm gì; người duyệt duyệt gì; bằng chứng gì; ghi vào file bàn giao nào.
+
+Trong repo này, lệnh `/duyet <mã>` mở cổng duyệt của từng bước. Script `scripts/ghi-duyet.mjs` ghi khối trạng thái ở đầu file bàn giao và ghi một dòng vào sổ `docs/nhat-ky-duyet.md`.
+
+| Bước | Claude Code làm gì | Người duyệt duyệt gì | Bằng chứng gì | Ghi vào file bàn giao nào |
+|---|---|---|---|---|
+| 1. Tài liệu khách hàng | Đọc tài liệu yêu cầu thay đổi; liệt kê chỗ thiếu, chỗ mâu thuẫn, ngoại lệ dễ sót. Ví dụ chỗ thiếu: tài liệu không nói file CSV gồm những cột nào (ví dụ minh hoạ) | BA/BrSE duyệt danh sách chỗ thiếu: mỗi ý trỏ về đúng đoạn của tài liệu gốc | Mỗi ý trong danh sách trỏ về đúng đoạn của tài liệu gốc; `khach-hang/README.md` ghi `Trạng thái: Đã duyệt` | `khach-hang/` (nguyên văn tài liệu khách hàng); trạng thái duyệt ghi ở `khach-hang/README.md` |
+| 2. Bảng câu hỏi làm rõ | Đề xuất câu hỏi gửi khách cho từng chỗ chưa rõ; KHÔNG trả lời thay khách. Ví dụ câu hỏi: "File CSV gồm những cột nào?" (ví dụ minh hoạ) | BA/BrSE duyệt câu hỏi trước khi gửi: câu hỏi không chứa câu trả lời đoán sẵn. Khách hàng trả lời | Khách hàng đã trả lời; câu trả lời nằm trong `intent.md` | `intent.md`: mục câu hỏi gửi khách và câu trả lời của khách |
+| 3. User Story, Acceptance Criteria (AC) | Viết nháp User Story và AC dạng Given/When/Then | BA/BrSE và PM duyệt: mỗi AC trỏ về tài liệu hoặc câu trả lời của khách, và kiểm thử được | Mỗi AC trỏ về đoạn tài liệu hoặc câu trả lời của khách; đầu phần A có `Trạng thái: Đã duyệt` | `spec.md` phần A |
+| 4. Thiết kế, API contract | Đọc codebase; đề xuất thiết kế và thay đổi API contract trong `spec.md` phần B. Ví dụ: thêm tham số lọc theo kho, giữ nguyên các trường hiện có (ví dụ minh hoạ) | Tech Lead duyệt: thay đổi API contract được nêu rõ; API mà hệ thống khác của khách đang gọi không bị đổi (ví dụ minh hoạ) | Phần B nêu rõ từng thay đổi API contract; commit riêng của phần B có `Trạng thái: Đã duyệt` | `spec.md` phần B (commit riêng) |
+| 5. Code theo function slice | Lập `plan.md` trong Plan Mode; code từng slice; chạy lệnh kiểm tra | Developer duyệt `plan.md` trước khi code, rồi duyệt diff từng slice. Việc có rủi ro cao: Tech Lead duyệt | `plan.md` đã duyệt; diff mỗi slice khớp `plan.md`; test đạt; mỗi slice một commit | `plan.md`, sau đó commit diff theo từng slice |
+| 6. Test | Viết test từ AC, không suy ra từ code; chạy test; ghi output. Ví dụ: viết test cho bộ lọc theo kho từ AC (ví dụ minh hoạ) | Tester/QA duyệt: test truy được về AC và kết quả đạt. Dự án mẫu chưa có người giữ vai trò này (ví dụ minh hoạ): đánh dấu ở dòng cuối | `test-report.md` có output test và ma trận truy vết AC → test case → kết quả | `test-report.md` |
+| 7. Hồ sơ review | Tóm tắt thay đổi, phạm vi ảnh hưởng, bằng chứng. Ví dụ phạm vi ảnh hưởng: API mà hệ thống khác của khách đang gọi (ví dụ minh hoạ) | Code owner (Tech Lead trong dự án mẫu) duyệt: `review.md` đủ 3 phần; người duyệt khác agent đã viết code | `review.md` đủ 3 phần (thay đổi gì, ảnh hưởng tới đâu, bằng chứng nào) và trỏ tới `test-report.md`; `Trạng thái: Đã duyệt` | `review.md` (lớp học dùng nhánh git kèm `review.md`, thay cho pull request) |
+| 8. Release note | Viết nháp release note từ `spec.md` và `review.md` | PM duyệt: nội dung khớp thay đổi đã duyệt | Mỗi dòng release note đối chiếu được với một mục trong `review.md`; không có dòng nào nói về thay đổi chưa duyệt (ví dụ minh hoạ) | `release-note.md` |
+
+Bước nào của dự án còn thiếu người duyệt: bước 6, Test (ví dụ minh hoạ). Lý do: dự án mẫu không có Tester/QA riêng.
