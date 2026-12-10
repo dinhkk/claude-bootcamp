@@ -1,6 +1,6 @@
 ---
 name: init-claude-camp
-description: Dựng project base của khoá Claude Code trong một lệnh cho repo nghi-phep. Tạo CLAUDE.md 5 mục, .claude/settings.json (cho phép lệnh test, chặn đọc .env), docs/changes/, bảng quy trình 8 bước và việc giả T-00 để thử /duyet; chạy test, lint; commit. Chỉ chạy khi người dùng gõ /init-claude-camp.
+description: Dựng project base của khoá Claude Code trong một lệnh cho repo nghi-phep. Tạo CLAUDE.md 5 mục, .claude/settings.json (cho phép lệnh test, chặn đọc .env, Hook chặn rm -rf và git push), docs/changes/, bảng quy trình 8 bước và việc giả T-00 để thử /duyet; chạy test, lint; commit. Chỉ chạy khi người dùng gõ /init-claude-camp.
 disable-model-invocation: true
 ---
 
@@ -17,6 +17,7 @@ Gọi người dùng là "Anh/Chị". Làm đúng 5 bước, theo thứ tự. Kh
 Đã dựng project base:
 - CLAUDE.md: 5 mục (Repo này làm gì; Lệnh và output khi đạt; Quy ước khác mặc định; Bẫy của repo; Kiểm tra trước khi báo xong)
 - .claude/settings.json: cho phép npm test, npm run test:e2e, npm run lint; chặn đọc .env
+- .claude/hooks/chan-lenh.mjs: Hook chặn lệnh rm -rf và git push, ghi vào logs/chan-lenh.log
 - docs/changes/: nơi để file bàn giao của từng việc
 - docs/quy-trinh-8-buoc.md: bảng quy trình 8 bước (ví dụ cho dự án mẫu)
 - docs/changes/T-00/plan.md: việc giả để thử /duyet
@@ -29,5 +30,5 @@ Commit: <mã commit> init claude camp: project base
 
 ```
 Bước tiếp theo: gõ /exit, rồi gõ claude để mở phiên mới. Phiên mới mới nạp .claude/settings.json.
-Sau đó làm 3 phép thử ở file các bước thực hành: quy trình 8 bước, đọc .env, /duyet T-00.
+Sau đó làm kịch bản kiểm sẵn sàng ở file các bước thực hành (N1-B1-L2).
 ```

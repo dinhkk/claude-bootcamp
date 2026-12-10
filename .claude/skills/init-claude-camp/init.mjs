@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Dựng project base của khoá trong một lần: CLAUDE.md, .claude/settings.json, docs/changes/,
+// Dựng project base của khoá trong một lần: CLAUDE.md, .claude/settings.json, Hook chặn lệnh, docs/changes/,
 // bảng quy trình 8 bước và việc giả T-00 để thử /duyet.
 // Chạy từ gốc repo: node .claude/skills/init-claude-camp/init.mjs
 // File đã có thì giữ nguyên, không ghi đè.
@@ -18,6 +18,7 @@ if (!existsSync(join(GOC, 'package.json')) || !existsSync(join(GOC, 'scripts', '
 const VIEC = [
   ['CLAUDE.md', 'CLAUDE.md'],
   ['settings.json', '.claude/settings.json'],
+  ['chan-lenh.mjs', '.claude/hooks/chan-lenh.mjs'],
   ['quy-trinh-8-buoc.md', 'docs/quy-trinh-8-buoc.md'],
   ['T-00-plan.md', 'docs/changes/T-00/plan.md'],
 ];
