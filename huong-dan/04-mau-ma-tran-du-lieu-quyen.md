@@ -2,7 +2,7 @@
 
 **Mục tiêu.** Anh/Chị lập một ma trận cho dự án điển hình. Mỗi dòng của ma trận trả lời 3 câu: loại dữ liệu này có được đưa vào Claude Code không; nếu có, Claude Code được đọc, sửa, chạy lệnh đến đâu; vai trò nào duyệt.
 
-**Hình thức.** Làm cá nhân, trên giấy, 12 phút. Mỗi Anh/Chị một phiếu.
+**Hình thức.** Làm cá nhân, trên máy, 12 phút. Claude Code điền phiếu, Anh/Chị quyết các ô ĐOÁN.
 
 > **Cảnh báo.** KHÔNG ĐƯỢC dùng dữ liệu thật của dự án thật. KHÔNG ĐƯỢC dán tài liệu, mã nguồn, secret hay thông tin người dùng thật vào Claude Code hoặc vào bảng này. Lý do: VNEXT chưa thống nhất phạm vi dữ liệu được đưa vào Claude Code, và tài khoản Pro của Anh/Chị là tài khoản cá nhân. Dữ liệu đã đưa vào có thể không lấy lại được.
 

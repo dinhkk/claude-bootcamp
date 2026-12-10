@@ -29,7 +29,7 @@ N1-B2-L1 và N1-B2-L2 cùng dừng ở phút 15, dù task xong hay chưa.
 | Mức sử dụng tăng thêm | `/usage` lúc giao việc và lúc dừng; lấy số cuối trừ số đầu | đầu: ____ cuối: ____ tăng: ____ | đầu: ____ cuối: ____ tăng: ____ | Ghi phần trăm hạn mức của gói hiện trên `/usage`. Không ghi dòng `Estimated cost` (trước 11/2026 tên là `Total cost`): dòng này dành cho người dùng API |
 | Context cuối lượt | `/context` ngay trước khi đóng phiên | | | Ghi số `Tokens`, ví dụ `100.2k`, không ghi phần trăm. Ghi thêm số `/context` lúc đầu phiên (mục 5 của checklist). Nếu có chạy `/clear` hoặc `/compact`, ghi thêm hai số trước và sau lệnh đó (mục 8, 9) |
 | Thời gian | Đồng hồ: giờ gửi prompt đầu tiên, giờ dừng | ____ phút | ____ phút | Tối đa 15 phút |
-| Lỗi còn lại | `npm test`, `npm run test:e2e`; đối chiếu tiêu chí của T-02 | test không đạt: ____ tiêu chí chưa đạt: ____ tổng: ____ | test không đạt: ____ tiêu chí chưa đạt: ____ tổng: ____ | Tiêu chí của T-02 nằm trong file task của zip phủ 01 |
+| Lỗi còn lại | `npm test`, `npm run test:e2e`; đối chiếu tiêu chí của T-02 | test không đạt: ____ tiêu chí chưa đạt: ____ tổng: ____ | test không đạt: ____ tiêu chí chưa đạt: ____ tổng: ____ | Tiêu chí của T-02 nằm trong `docs/changes/T-02/mo-ta-viec.md` |
 
 ## 3. Kết luận so sánh
 
