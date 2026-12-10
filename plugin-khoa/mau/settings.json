@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm test)",
+      "Bash(npm run test:e2e)",
+      "Bash(npm run lint)",
+      "Bash(node plugin-khoa/scripts/quality-gate.mjs)"
+    ],
+    "deny": ["Read(./.env)", "Read(./.env.*)", "Bash(curl *)"]
+  }
+}

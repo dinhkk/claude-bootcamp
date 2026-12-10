@@ -1,11 +1,12 @@
 import { Router } from 'express';
-
-// Số ngày nghỉ = số ngày lịch từ startDate đến endDate, tính cả hai đầu.
-export function countLeaveDays(startDate, endDate) {
-  const start = Date.parse(startDate + 'T00:00:00Z');
-  const end = Date.parse(endDate + 'T00:00:00Z');
-  return Math.round((end - start) / 86400000) + 1;
-}
+import {
+  MAX_LEAVE_DAYS,
+  MIN_NOTICE_WORKING_DAYS,
+  checkNotice,
+  countLeaveDays,
+  exceedsMaxDays,
+  todayInVietnam,
+} from '../leave-rules.js';
 
 export function isValidDateString(value) {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
@@ -27,25 +28,62 @@ function toResponse(row) {
     status: row.status,
     createdAt: row.created_at,
     decidedBy: row.decided_by,
+    decidedByName: row.decided_by_name,
     decidedAt: row.decided_at,
   };
 }
 
-const selectWithUserName =
-  'SELECT lr.*, u.name AS user_name FROM leave_requests lr JOIN users u ON u.id = lr.user_id';
+const VALID_STATUSES = ['pending', 'approved', 'rejected'];
 
-export function createLeaveRequestsRouter(db) {
+// LEFT JOIN cho người duyệt: đơn chờ duyệt có decided_by là NULL nên decided_by_name là NULL.
+const selectWithUserName =
+  'SELECT lr.*, u.name AS user_name, d.name AS decided_by_name FROM leave_requests lr ' +
+  'JOIN users u ON u.id = lr.user_id LEFT JOIN users d ON d.id = lr.decided_by';
+
+// Quyền truy cập một đơn: quản lý, hoặc chính người nộp đơn.
+function canAccessRequest(user, request) {
+  return user.role === 'manager' || request.user_id === user.id;
+}
+
+// Tìm đơn theo mã rồi kiểm quyền. Trả đơn khi hợp lệ.
+// Khi không hợp lệ: gửi lỗi 404 hoặc 403 qua res rồi trả null.
+function loadAuthorizedRequest(db, req, res) {
+  const request = db.prepare('SELECT * FROM leave_requests WHERE id = ?').get(req.params.id);
+  if (!request) {
+    res.status(404).json({ error: 'Không tìm thấy đơn.' });
+    return null;
+  }
+  if (!canAccessRequest(req.user, request)) {
+    res.status(403).json({ error: 'Bạn không có quyền với đơn này.' });
+    return null;
+  }
+  return request;
+}
+
+export function createLeaveRequestsRouter(db, { now = () => new Date() } = {}) {
   const router = Router();
 
   router.get('/', (req, res) => {
-    let rows;
-    if (req.user.role === 'manager') {
-      rows = db.prepare(selectWithUserName + ' ORDER BY lr.id DESC').all();
-    } else {
-      rows = db
-        .prepare(selectWithUserName + ' WHERE lr.user_id = ? ORDER BY lr.id DESC')
-        .all(req.user.id);
+    const { status } = req.query;
+    if (status !== undefined && !VALID_STATUSES.includes(status)) {
+      return res
+        .status(400)
+        .json({ error: 'Trạng thái không hợp lệ. Dùng pending, approved hoặc rejected.' });
     }
+
+    const conditions = [];
+    const params = [];
+    if (req.user.role !== 'manager') {
+      conditions.push('lr.user_id = ?');
+      params.push(req.user.id);
+    }
+    if (status !== undefined) {
+      conditions.push('lr.status = ?');
+      params.push(status);
+    }
+    const where = conditions.length > 0 ? ' WHERE ' + conditions.join(' AND ') : '';
+
+    const rows = db.prepare(selectWithUserName + where + ' ORDER BY lr.id DESC').all(...params);
     res.json(rows.map(toResponse));
   });
 
@@ -59,7 +97,32 @@ export function createLeaveRequestsRouter(db) {
       return res.status(400).json({ error: 'Ngày kết thúc phải từ ngày bắt đầu trở đi.' });
     }
 
-    const days = countLeaveDays(startDate, endDate);
+    const holidays = new Set(db.prepare('SELECT date FROM holidays').all().map((row) => row.date));
+    const days = countLeaveDays(startDate, endDate, holidays);
+    if (days === 0) {
+      return res.status(400).json({ error: 'Đơn không có ngày làm việc nào.' });
+    }
+    if (exceedsMaxDays(days)) {
+      return res.status(400).json({
+        error: `Đơn nghỉ tối đa ${MAX_LEAVE_DAYS} ngày làm việc liên tiếp. Đơn của bạn có ${days} ngày làm việc.`,
+      });
+    }
+
+    // Ngày nộp là ngày của đồng hồ server theo giờ Việt Nam, không lấy từ body hay header.
+    const noticeProblem = checkNotice({
+      role: req.user.role,
+      today: todayInVietnam(now()),
+      startDate,
+      holidays,
+    });
+    if (noticeProblem === 'too-late') {
+      return res.status(400).json({
+        error: `Đơn phải nộp trước ngày bắt đầu nghỉ ít nhất ${MIN_NOTICE_WORKING_DAYS} ngày làm việc.`,
+      });
+    }
+    if (noticeProblem === 'start-before-today') {
+      return res.status(400).json({ error: 'Ngày bắt đầu nghỉ không được trước ngày nộp đơn.' });
+    }
 
     // Quy tắc: không trùng ngày với đơn đang chờ hoặc đã duyệt của cùng một người.
     const overlap = db
@@ -83,7 +146,7 @@ export function createLeaveRequestsRouter(db) {
         `INSERT INTO leave_requests (user_id, start_date, end_date, days, reason, status, created_at)
          VALUES (?, ?, ?, ?, ?, 'pending', ?)`,
       )
-      .run(req.user.id, startDate, endDate, days, reason ?? '', new Date().toISOString());
+      .run(req.user.id, startDate, endDate, days, reason ?? '', now().toISOString());
 
     const created = db
       .prepare(selectWithUserName + ' WHERE lr.id = ?')
@@ -91,15 +154,18 @@ export function createLeaveRequestsRouter(db) {
     res.status(201).json(toResponse(created));
   });
 
-  router.post('/:id/approve', (req, res) => {
-    // Chỉ quản lý được duyệt đơn.
-    if (req.user.role !== 'manager') {
-      return res.status(403).json({ error: 'Chỉ quản lý được duyệt đơn.' });
-    }
-
-    const request = db.prepare('SELECT * FROM leave_requests WHERE id = ?').get(req.params.id);
+  router.get('/:id', (req, res) => {
+    const request = loadAuthorizedRequest(db, req, res);
     if (!request) {
-      return res.status(404).json({ error: 'Không tìm thấy đơn.' });
+      return;
+    }
+    res.json(toResponse(db.prepare(selectWithUserName + ' WHERE lr.id = ?').get(request.id)));
+  });
+
+  router.post('/:id/approve', (req, res) => {
+    const request = loadAuthorizedRequest(db, req, res);
+    if (!request) {
+      return;
     }
     if (request.status !== 'pending') {
       return res.status(409).json({ error: 'Đơn này đã được xử lý.' });
@@ -129,13 +195,9 @@ export function createLeaveRequestsRouter(db) {
   });
 
   router.post('/:id/reject', (req, res) => {
-    if (req.user.role !== 'manager') {
-      return res.status(403).json({ error: 'Chỉ quản lý được từ chối đơn.' });
-    }
-
-    const request = db.prepare('SELECT * FROM leave_requests WHERE id = ?').get(req.params.id);
+    const request = loadAuthorizedRequest(db, req, res);
     if (!request) {
-      return res.status(404).json({ error: 'Không tìm thấy đơn.' });
+      return;
     }
     if (request.status !== 'pending') {
       return res.status(409).json({ error: 'Đơn này đã được xử lý.' });
