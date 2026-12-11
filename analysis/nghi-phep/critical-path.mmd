@@ -1,0 +1,10 @@
+flowchart TD
+  A["Nhân viên chọn tài khoản"] --> B["POST /api/login"]
+  B --> C["Gửi đơn: POST /api/leave-requests"]
+  C --> D{"Ngày hợp lệ, không trùng, đủ số dư?"}
+  D -- không --> E["400 hoặc 409"]
+  D -- có --> F["Lưu đơn pending"]
+  F --> G["Quản lý: POST /api/leave-requests/:id/approve"]
+  G --> H{"Còn pending và đủ số dư?"}
+  H -- không --> I["409"]
+  H -- có --> J["Giao dịch: trừ số dư và ghi approved"]

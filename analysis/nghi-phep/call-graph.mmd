@@ -1,0 +1,9 @@
+graph TD
+  main["main.jsx (vào)"]:::entry --> App["App.jsx"]
+  App -. "fetch /api" .-> APP["app.js"]
+  App -. "fetch /api/leave-requests" .-> LR["leave-requests.js"]
+  IDX["index.js (vào)"]:::entry --> APP
+  IDX --> DBM["db.js"]
+  APP --> LR
+  SEED["seed.mjs (vào)"]:::entry --> DBM
+  classDef entry fill:#cc785c,color:#fff
