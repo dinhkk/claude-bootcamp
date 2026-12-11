@@ -1,0 +1,10 @@
+graph LR
+  APP["app.js"] -->|read| U[("users")]
+  LR["leave-requests.js"] -->|read/write| U
+  LR -->|read/write| R[("leave_requests")]
+  DBM["db.js resetDb"] -->|đọc| SC["schema.sql"]
+  DBM -->|đọc| SD["seed.sql"]
+  SC -->|tạo| U
+  SC -->|tạo| R
+  SD -->|nạp| U
+  SD -->|nạp| R
