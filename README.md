@@ -8,8 +8,8 @@ Repo có 2 nhánh:
 
 | Nhánh | Nội dung | Lấy về |
 |---|---|---|
-| `hoc-vien-base` | Bản học viên nhận đầu Buổi 1: app nghỉ phép, test, chưa có code các lab | `git clone -b hoc-vien-base https://gitlab.com/dinhkk/claude-bootcamp.git` |
-| `dap-an-final` | Kết quả cuối khoá, có đáp án mọi lab | `git clone -b dap-an-final https://gitlab.com/dinhkk/claude-bootcamp.git` |
+| `hoc-vien-base` | Bản học viên nhận đầu Buổi 1: app nghỉ phép, test, chưa có code các lab | `git clone -b hoc-vien-base https://github.com/dinhkk/claude-bootcamp.git` |
+| `dap-an-final` | Kết quả cuối khoá, có đáp án mọi lab | `git clone -b dap-an-final https://github.com/dinhkk/claude-bootcamp.git` |
 
 Hai nhánh dựng riêng, không chung lịch sử Git. Clone mỗi nhánh vào một thư mục riêng.
 
