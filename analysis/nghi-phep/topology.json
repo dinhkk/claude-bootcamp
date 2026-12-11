@@ -1,0 +1,320 @@
+{
+ "system": "nghi-phep",
+ "root": {
+  "id": "sys",
+  "name": "nghi-phep",
+  "kind": "system",
+  "children": [
+   {
+    "id": "dom:ui",
+    "name": "Giao diện",
+    "kind": "domain",
+    "children": [
+     {
+      "id": "client/src/App.jsx",
+      "name": "App.jsx",
+      "kind": "screen",
+      "language": "javascript",
+      "loc": 224,
+      "file": "client/src/App.jsx",
+      "description": "Màn hình duy nhất: người dùng chọn một tài khoản, xem danh sách đơn, lọc theo trạng thái, tạo đơn mới, và quản lý bấm duyệt hoặc từ chối. Mọi thao tác đi qua hàm callApi, gắn header X-User-Id rồi gọi các đường dẫn /api của server. Thông báo lỗi lấy từ phản hồi của API."
+     },
+     {
+      "id": "client/src/main.jsx",
+      "name": "main.jsx",
+      "kind": "module",
+      "language": "javascript",
+      "loc": 5,
+      "file": "client/src/main.jsx",
+      "description": "Điểm vào của giao diện: gắn thành phần App vào phần tử root của trang và nạp tệp styles.css. Không chứa nghiệp vụ. Nó chỉ gọi App.jsx, và trình duyệt tải nó qua client/index.html."
+     }
+    ]
+   },
+   {
+    "id": "dom:api",
+    "name": "API và nghiệp vụ",
+    "kind": "domain",
+    "children": [
+     {
+      "id": "server/index.js",
+      "name": "index.js",
+      "kind": "module",
+      "language": "javascript",
+      "loc": 14,
+      "file": "server/index.js",
+      "description": "Điểm vào của server: mở DB bằng openDb, nạp lại dữ liệu mẫu khi có cờ --seed, rồi cho createApp lắng nghe ở cổng 3001 hoặc giá trị biến PORT. Nó gọi server/app.js và server/db.js; Playwright khởi động nó cho E2E."
+     },
+     {
+      "id": "server/app.js",
+      "name": "app.js",
+      "kind": "module",
+      "language": "javascript",
+      "loc": 43,
+      "file": "server/app.js",
+      "description": "Dựng ứng dụng Express: /api/users liệt kê người dùng, /api/login chọn một người dùng, và một middleware đọc header X-User-Id để gắn req.user cho các route còn lại. Nó cũng phục vụ /api/me và gắn router đơn nghỉ phép. Nó đọc bảng users và được index.js gọi."
+     },
+     {
+      "id": "server/routes/leave-requests.js",
+      "name": "leave-requests.js",
+      "kind": "module",
+      "language": "javascript",
+      "loc": 168,
+      "file": "server/routes/leave-requests.js",
+      "description": "Chứa toàn bộ nghiệp vụ đơn nghỉ: liệt kê đơn (quản lý thấy tất cả, nhân viên thấy của mình), tạo đơn với kiểm tra ngày, trùng ngày và số dư phép, duyệt đơn trong một giao dịch trừ số dư, và từ chối đơn. Nó đọc và ghi bảng leave_requests, đọc và cập nhật bảng users, và được app.js gắn vào /api/leave-requests."
+     }
+    ]
+   },
+   {
+    "id": "dom:data",
+    "name": "Dữ liệu",
+    "kind": "domain",
+    "children": [
+     {
+      "id": "server/db.js",
+      "name": "db.js",
+      "kind": "module",
+      "language": "javascript",
+      "loc": 21,
+      "file": "server/db.js",
+      "description": "Mở kết nối SQLite bằng node:sqlite tại DB_PATH hoặc db/nghi-phep.db, và cung cấp resetDb để chạy schema.sql rồi seed.sql. Được index.js và scripts/seed.mjs gọi."
+     },
+     {
+      "id": "scripts/seed.mjs",
+      "name": "seed.mjs",
+      "kind": "module",
+      "language": "javascript",
+      "loc": 7,
+      "file": "scripts/seed.mjs",
+      "description": "Lệnh npm run seed: mở DB, gọi resetDb để xoá và nạp lại dữ liệu mẫu, đóng DB rồi in đường dẫn DB đã nạp. Nó gọi server/db.js."
+     },
+     {
+      "id": "db/schema.sql",
+      "name": "schema.sql",
+      "kind": "module",
+      "language": "sql",
+      "loc": 22,
+      "file": "db/schema.sql",
+      "description": "Xoá và tạo lại hai bảng users và leave_requests, với ràng buộc vai trò employee hoặc manager và trạng thái pending, approved hoặc rejected. Được db.js đọc trong resetDb."
+     },
+     {
+      "id": "db/seed.sql",
+      "name": "seed.sql",
+      "kind": "module",
+      "language": "sql",
+      "loc": 10,
+      "file": "db/seed.sql",
+      "description": "Dữ liệu mẫu: ba người dùng (hai nhân viên, một quản lý) và bốn đơn nghỉ ở các trạng thái khác nhau. Được db.js đọc sau schema.sql trong resetDb."
+     },
+     {
+      "id": "ds:users",
+      "name": "users",
+      "kind": "datastore",
+      "description": "Bảng users: id, tên, vai trò và số ngày phép còn lại. app.js đọc nó để đăng nhập và xác thực header, leave-requests.js đọc và trừ số dư khi duyệt."
+     },
+     {
+      "id": "ds:leave_requests",
+      "name": "leave_requests",
+      "kind": "datastore",
+      "description": "Bảng leave_requests: người nộp, khoảng ngày, số ngày, lý do, trạng thái, người và thời điểm quyết định. leave-requests.js là nơi duy nhất đọc và ghi bảng này."
+     }
+    ]
+   }
+  ]
+ },
+ "edges": [
+  {
+   "source": "client/src/main.jsx",
+   "target": "client/src/App.jsx",
+   "kind": "call"
+  },
+  {
+   "source": "server/index.js",
+   "target": "server/app.js",
+   "kind": "call"
+  },
+  {
+   "source": "server/index.js",
+   "target": "server/db.js",
+   "kind": "call"
+  },
+  {
+   "source": "server/app.js",
+   "target": "server/routes/leave-requests.js",
+   "kind": "call"
+  },
+  {
+   "source": "server/app.js",
+   "target": "ds:users",
+   "kind": "read"
+  },
+  {
+   "source": "server/routes/leave-requests.js",
+   "target": "ds:leave_requests",
+   "kind": "read"
+  },
+  {
+   "source": "server/routes/leave-requests.js",
+   "target": "ds:users",
+   "kind": "read"
+  },
+  {
+   "source": "server/routes/leave-requests.js",
+   "target": "ds:leave_requests",
+   "kind": "write"
+  },
+  {
+   "source": "server/routes/leave-requests.js",
+   "target": "ds:users",
+   "kind": "write"
+  },
+  {
+   "source": "server/db.js",
+   "target": "db/schema.sql",
+   "kind": "read"
+  },
+  {
+   "source": "server/db.js",
+   "target": "db/seed.sql",
+   "kind": "read"
+  },
+  {
+   "source": "scripts/seed.mjs",
+   "target": "server/db.js",
+   "kind": "call"
+  },
+  {
+   "source": "client/src/App.jsx",
+   "target": "server/app.js",
+   "kind": "dispatch"
+  },
+  {
+   "source": "client/src/App.jsx",
+   "target": "server/routes/leave-requests.js",
+   "kind": "dispatch"
+  },
+  {
+   "source": "db/schema.sql",
+   "target": "ds:users",
+   "kind": "write"
+  },
+  {
+   "source": "db/schema.sql",
+   "target": "ds:leave_requests",
+   "kind": "write"
+  },
+  {
+   "source": "db/seed.sql",
+   "target": "ds:users",
+   "kind": "write"
+  },
+  {
+   "source": "db/seed.sql",
+   "target": "ds:leave_requests",
+   "kind": "write"
+  }
+ ],
+ "entryPoints": [
+  "client/src/main.jsx",
+  "server/index.js",
+  "scripts/seed.mjs"
+ ],
+ "deadEnds": [],
+ "observations": [
+  "Toàn bộ nghiệp vụ và SQL nằm trong server/routes/leave-requests.js; không có tầng service, nên mọi thay đổi quy tắc đều chạm tệp này.",
+  "Bảng leave_requests chỉ có một nơi ghi duy nhất (leave-requests.js); bảng users có hai nơi đọc (app.js, leave-requests.js) và một nơi ghi (trừ số dư khi duyệt).",
+  "Đăng nhập là middleware đọc header X-User-Id trong server/app.js; mọi route dưới /api (trừ /api/users, /api/login) phụ thuộc vào req.user của nó.",
+  "Giao diện gọi API bằng đường dẫn chuỗi trong App.jsx (callApi), nên cạnh giao diện tới server là cạnh dispatch, không bắt được bằng import.",
+  "Không có tham chiếu động chưa phân giải: không có reflection hay tên module dựng bằng chuỗi."
+ ],
+ "flows": [
+  {
+   "name": "Nhân viên gửi đơn nghỉ",
+   "persona": "Nhân viên",
+   "description": "Một nhân viên chọn tài khoản, nhập ngày nghỉ và gửi đơn chờ duyệt.",
+   "steps": [
+    {
+     "label": "Chọn tài khoản đăng nhập",
+     "nodes": [
+      "client/src/App.jsx",
+      "server/app.js",
+      "ds:users"
+     ]
+    },
+    {
+     "label": "Nhập ngày nghỉ và lý do, bấm gửi",
+     "nodes": [
+      "client/src/App.jsx"
+     ]
+    },
+    {
+     "label": "Hệ thống kiểm tra ngày, trùng ngày, số dư phép",
+     "nodes": [
+      "server/routes/leave-requests.js",
+      "ds:leave_requests",
+      "ds:users"
+     ]
+    },
+    {
+     "label": "Đơn được lưu ở trạng thái chờ duyệt",
+     "nodes": [
+      "server/routes/leave-requests.js",
+      "ds:leave_requests"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Quản lý duyệt đơn",
+   "persona": "Quản lý",
+   "description": "Quản lý xem đơn chờ duyệt rồi duyệt, số ngày phép của nhân viên bị trừ.",
+   "steps": [
+    {
+     "label": "Quản lý đăng nhập và lọc đơn chờ duyệt",
+     "nodes": [
+      "client/src/App.jsx",
+      "server/app.js",
+      "server/routes/leave-requests.js"
+     ]
+    },
+    {
+     "label": "Bấm duyệt đơn",
+     "nodes": [
+      "client/src/App.jsx",
+      "server/routes/leave-requests.js"
+     ]
+    },
+    {
+     "label": "Trừ số ngày phép và ghi người duyệt trong một giao dịch",
+     "nodes": [
+      "server/routes/leave-requests.js",
+      "ds:users",
+      "ds:leave_requests"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Nạp lại dữ liệu mẫu",
+   "persona": "Người vận hành",
+   "description": "Người vận hành đưa dữ liệu về trạng thái mẫu để kiểm thử.",
+   "steps": [
+    {
+     "label": "Chạy npm run seed",
+     "nodes": [
+      "scripts/seed.mjs",
+      "server/db.js"
+     ]
+    },
+    {
+     "label": "Xoá, tạo lại bảng và nạp dữ liệu mẫu",
+     "nodes": [
+      "db/schema.sql",
+      "db/seed.sql",
+      "ds:users",
+      "ds:leave_requests"
+     ]
+    }
+   ]
+  }
+ ]
+}

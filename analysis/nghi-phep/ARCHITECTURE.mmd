@@ -1,0 +1,30 @@
+graph TD
+  subgraph Client["Giao diện (React 19 + Vite)"]
+    UI["client/src/App.jsx - đăng nhập giả lập, danh sách, form đơn, duyệt/từ chối"]
+  end
+  subgraph Server["API (Express 5)"]
+    APP["server/app.js - /api/users, /api/login, middleware X-User-Id, /api/me"]
+    ROUTE["server/routes/leave-requests.js - nghiệp vụ + SQL"]
+    DBM["server/db.js - mở DB, resetDb"]
+    IDX["server/index.js - cổng 3001, cờ --seed"]
+  end
+  subgraph Data["Dữ liệu (SQLite, node:sqlite)"]
+    SCHEMA["db/schema.sql"]
+    SEED["db/seed.sql, scripts/seed.mjs"]
+    DB[("db/nghi-phep.db, db/e2e.db")]
+  end
+  subgraph Quality["Kiểm thử và công cụ"]
+    TESTS["tests/unit, tests/api (Vitest), tests/e2e (Playwright)"]
+    TOOLS["ESLint, Stryker, scripts/kiem-tra.mjs, hook chặn lệnh"]
+  end
+  UI -->|"fetch + X-User-Id"| APP
+  APP --> ROUTE
+  IDX --> APP
+  IDX --> DBM
+  APP --> DBM
+  ROUTE --> DB
+  DBM --> SCHEMA
+  DBM --> SEED
+  DBM --> DB
+  TESTS --> ROUTE
+  TESTS --> UI
