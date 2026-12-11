@@ -116,7 +116,7 @@ export default function App() {
     setError('');
     try {
       await callApi(`/api/leave-requests/${id}/${action}`, user.id, { method: 'POST' });
-      await reload(user);
+      await reload(user, '');
     } catch (e) {
       setError(e.message);
     }

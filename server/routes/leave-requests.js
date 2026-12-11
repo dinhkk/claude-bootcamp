@@ -212,9 +212,21 @@ export function createLeaveRequestsRouter(db, { now = () => new Date() } = {}) {
       return res.status(409).json({ error: 'Đơn này đã được xử lý.' });
     }
 
-    db.prepare(
-      `UPDATE leave_requests SET status = 'rejected', decided_by = ?, decided_at = ? WHERE id = ?`,
-    ).run(req.user.id, new Date().toISOString(), request.id);
+    // Đơn bị từ chối: trả lại số ngày phép của đơn cho nhân viên.
+    db.exec('BEGIN');
+    try {
+      db.prepare('UPDATE users SET leave_balance = leave_balance + ? WHERE id = ?').run(
+        request.days,
+        request.user_id,
+      );
+      db.prepare(
+        `UPDATE leave_requests SET status = 'rejected', decided_by = ?, decided_at = ? WHERE id = ?`,
+      ).run(req.user.id, new Date().toISOString(), request.id);
+      db.exec('COMMIT');
+    } catch (error) {
+      db.exec('ROLLBACK');
+      throw error;
+    }
 
     res.json(toResponse(db.prepare(selectWithUserName + ' WHERE lr.id = ?').get(request.id)));
   });
