@@ -1,45 +1,35 @@
-# CR-03: yêu cầu bổ sung từ khách hàng
+# Phiếu khách báo lỗi (N2-B4-L2)
 
-Giảng viên phát học liệu này giữa N2-B4-L2. Anh/Chị làm trong 15 phút.
+Giảng viên phát học liệu này ở phút 60 của Buổi 4, lúc giao đề N2-B4-L2. Nhánh `n2-b4-l2-sua-loi` có cùng nội dung ở `docs/bao-loi/phieu-khach-bao.md`.
 
-## Yêu cầu bổ sung (nguyên văn)
+Hai phiếu dưới đây do người dùng gửi cho nhóm dự án. Mỗi phiếu là một lỗi riêng. Phiếu chỉ ghi điều người dùng thấy, không ghi nguyên nhân và không ghi vị trí trong code.
 
-Người gửi: Phòng Nhân sự, công ty ABC. Ngày gửi: 25/10/2026.
+Ngày nhận phiếu: 12/12/2026.
 
-> Chúng tôi cần thêm hai điểm cho chức năng huỷ đơn:
-> 1. Quản lý cũng huỷ được đơn đã duyệt.
-> 2. Khi huỷ đơn đã duyệt, hệ thống hoàn lại số ngày phép đã trừ khi duyệt.
+| Mã phiếu | Loại | Người báo | Nội dung |
+|---|---|---|---|
+| PK-03 | Bắt buộc (phút 65–110) | Trần Thị Bình, nhân viên | Tôi được cấp 10 ngày phép. Sau khi quản lý từ chối đơn 3 ngày của tôi, số ngày phép còn lại của tôi hiện 13. |
+| PK-01 | Làm thêm (phút 110–150) | Phạm Minh Tuấn, đội tích hợp phần mềm chấm công | Đội em gọi API danh sách đơn nghỉ phép nhưng chưa gửi mã người dùng. Hệ thống trả mã 500 kèm trang HTML "Internal Server Error", thay vì báo chưa đăng nhập. |
+
+## Thông tin để tái hiện
+
+| Mã phiếu | Tài khoản | Dữ liệu | Cách xem lỗi |
+|---|---|---|---|
+| PK-03 | Lê Quốc Cường (quản lý), Trần Thị Bình (nhân viên). Chọn người dùng ở đầu trang giao diện, bấm "Đăng nhập" | Chạy `npm run seed` trước mỗi lần tái hiện. Sau lệnh này Trần Thị Bình có một đơn 3 ngày đang "Chờ duyệt" | Trên giao diện, http://localhost:5173 |
+| PK-01 | Không cần đăng nhập: lỗi xảy ra khi gọi API mà không gửi mã người dùng | Không cần nạp lại dữ liệu | API ở http://localhost:3001; gọi qua Playwright, không dùng `curl` |
 
 ## Việc của Anh/Chị
 
-Anh/Chị KHÔNG phải code lại toàn bộ. Anh/Chị làm 5 việc theo thứ tự:
+Mỗi phiếu đi qua 4 bước. Prompt từng bước nằm trong `huong-dan/00-cac-buoc-thuc-hanh-buoi-4.md`, mục N2-B4-L2.
 
-1. Ghi yêu cầu bổ sung vào `intent.md`, mục "Trả lời bổ sung" (số mục có thể khác sau khi BA thêm câu hỏi). Giữ nguyên văn, không diễn giải.
-2. Lập bảng ảnh hưởng theo mẫu bên dưới. Lưu bảng ở cuối `spec.md` phần A, mục "Phân tích ảnh hưởng".
-3. Cập nhật `spec.md` phần A: thêm hoặc sửa User Story và Acceptance Criteria (AC). Mỗi AC mới ghi nguồn là yêu cầu bổ sung.
-4. Cập nhật `spec.md` phần B: sửa API contract và schema nếu bảng ảnh hưởng có hạng mục bị đụng. Commit phần B riêng.
-5. Cập nhật `plan.md`: thêm hoặc đổi các bước. Nếu Anh/Chị không kịp code phần nào, ghi chữ `Hoãn` trong tiêu đề mục hoặc cột Mức của phần đó, ở cả `spec.md` và `plan.md`, để bước review sau không báo lệch. KHÔNG ĐƯỢC viết dòng bắt đầu bằng `Trạng thái:` trong thân file: lệnh `/duyet` sẽ dừng.
-
-File đã duyệt mà đổi nội dung thì cổng của file đó hết hiệu lực. Sửa xong file nào thì duyệt lại file đó trước khi sửa file kế tiếp, để file sau chỉ dựa vào file đã duyệt. Sau khi sửa một file, Anh/Chị gõ `/duyet CR-03`. Với file sửa đầu tiên (`intent.md`), lệnh báo `Hết hiệu lực`, đưa file về `Trạng thái: Nháp` và hỏi duyệt ngay trong lượt đó. Anh/Chị trả lời một dòng như mọi cổng. Khi `intent.md` đã duyệt, lệnh mở lại các cổng sau (sổ ghi `Mở lại`). Với mỗi file sau, lệnh hiện `Chờ duyệt` và hỏi duyệt; lệnh không in `Hết hiệu lực`. Chỉ gõ lại `/duyet CR-03` sau khi Trả về và sửa file. KHÔNG ĐƯỢC sửa tay 3 dòng trạng thái.
-
-Lệnh `/duyet` chỉ phát hiện file có nội dung đổi. Đối chiếu bảng ảnh hưởng với các file còn `Đã duyệt`. Nếu bảng ảnh hưởng ghi một file bị ảnh hưởng mà nội dung file không cần đổi, ghi một dòng vào cuối file đó (với `spec.md`: cuối phần A hoặc cuối phần B): `Đã rà theo yêu cầu bổ sung: không đổi, vì <lý do>`. Dòng này làm cổng của file hết hiệu lực, để Anh/Chị duyệt lại có chủ đích.
-
-## Mẫu bảng ảnh hưởng
-
-| Hạng mục | Bị đụng? (Có / Không) | Thay đổi cần làm | Bằng chứng (file:dòng hoặc AC) |
-|---|---|---|---|
-| AC trong `spec.md` phần A | | | |
-| API contract (`cancel`) | | | |
-| Schema (`db/schema.sql`) | | | |
-| Code route | | | |
-| Dữ liệu người dùng (`leave_balance`) | | | |
-| Test | | | |
-| Giao diện (`client/src/App.jsx`) | | | |
-
-Cột "Bằng chứng" PHẢI trỏ tới một dòng code hoặc một AC. Ô ghi "Không" cũng PHẢI có bằng chứng.
+1. Tester: tái hiện lỗi, viết bug report bằng Skill `viet-bug-report`, lưu thành `docs/bao-loi/BUG-<số phiếu>.md`.
+2. Developer: tạo 1 file test mới trong `tests/api/`, chạy thấy test đỏ, sửa code, chạy Quality Gate tới `ĐẠT`, commit.
+3. Subagent review theo `REVIEW.md`; Anh/Chị kiểm từng phát hiện với file thật.
+4. Tester: khởi động lại server, làm lại các bước tái hiện, ghi mục "Xác nhận lại" của bug report.
 
 ## Điều cần nhớ
 
-- Yêu cầu bổ sung chỉ nêu điều khách muốn, không nêu cách làm. Anh/Chị tự quyết cách làm và ghi lý do.
-- Điều yêu cầu bổ sung không nói là UNKNOWN. Anh/Chị ghi UNKNOWN, hoặc ghi ASSUMPTION kèm lý do, rồi ghi câu hỏi gửi lại khách vào `intent.md`.
-- Sau khi cập nhật, chạy `node plugin-khoa/scripts/quality-gate.mjs` để kiểm phần đã code chưa hỏng.
+- Hook chặn `curl`. Tester gọi API bằng Playwright.
+- Khởi động lại server trước Bước 4. Server cũ vẫn chạy code chưa sửa.
+- Phiếu chỉ nêu điều khách thấy. Điều phiếu không nói là UNKNOWN. Anh/Chị ghi UNKNOWN trong bug report, không đoán nguyên nhân.
+- Bài tính điểm trên PK-03. PK-01 là phần làm thêm.
